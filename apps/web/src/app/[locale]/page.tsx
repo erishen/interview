@@ -166,8 +166,10 @@ export default function HomePage() {
               {tFeatures('dataTable.description')}
             </p>
             <div className="mt-4 pt-4 border-t border-gray-100">
-              <Link
+              <a
                 href="/data-table-demo"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center px-4 py-2 bg-cyan-50 hover:bg-cyan-100 text-cyan-700 font-semibold rounded-lg transition-all duration-200"
               >
                 <svg className="mr-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -175,7 +177,32 @@ export default function HomePage() {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                 </svg>
                 {tCommon('viewDemo')}
-              </Link>
+              </a>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all p-8 hover:-translate-y-1 border border-gray-100">
+            <div className="w-14 h-14 bg-gradient-to-br from-violet-500 to-fuchsia-600 rounded-xl flex items-center justify-center mb-6">
+              <span className="text-2xl">🤖</span>
+            </div>
+            <h3 className="text-xl font-bold text-gray-900 mb-3">
+              {tFeatures('chat.title')}
+            </h3>
+            <p className="text-gray-600 leading-relaxed">
+              {tFeatures('chat.description')}
+            </p>
+            <div className="mt-4 pt-4 border-t border-gray-100">
+              <a
+                href="https://chat.erishen.cn"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center px-4 py-2 bg-violet-50 hover:bg-violet-100 text-violet-700 font-semibold rounded-lg transition-all duration-200"
+              >
+                <svg className="mr-2 w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+                {tCommon('viewDemo')}
+              </a>
             </div>
           </div>
         </div>

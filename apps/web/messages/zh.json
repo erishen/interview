@@ -48,6 +48,10 @@
     "dataTable": {
       "title": "数据表格组件",
       "description": "支持排序、筛选和分页的丰富功能数据表"
+    },
+    "chat": {
+      "title": "AI 聊天助手",
+      "description": "基于 AI 的智能聊天助手，帮你解决问题，一起学习成长"
     }
   },
   "footer": {

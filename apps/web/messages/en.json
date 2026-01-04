@@ -48,6 +48,10 @@
     "dataTable": {
       "title": "DataTable Component",
       "description": "Feature-rich data table with sorting, filtering, and pagination"
+    },
+    "chat": {
+      "title": "AI Chat Assistant",
+      "description": "Intelligent chat assistant powered by AI, help you solve problems and learn together"
     }
   },
   "footer": {
