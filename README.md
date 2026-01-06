@@ -90,6 +90,15 @@ This will start:
 - **Package Manager**: pnpm
 - **Linting**: ESLint + Prettier
 
+## 📚 Articles
+
+Technical articles about this project:
+
+- 🇨🇳 **[个人博客](https://erishen.cn/?p=180)** - 从零搭建全栈技术知识库：Monorepo + Next.js 14 + FastAPI
+- 🇨🇳 **[掘金](https://juejin.cn/post/7589110783146164258)** - 从零搭建全栈技术知识库：Monorepo + Next.js 14 + FastAPI
+- 🇨🇳 **[SegmentFault](https://segmentfault.com/a/1190000047510388)** - 从零搭建全栈技术知识库：Monorepo + Next.js 14 + FastAPI
+- 🌍 **[Medium](https://medium.com/@leisun8309/building-a-full-stack-technical-knowledge-base-from-scratch-monorepo-next-js-14-fastapi-8d5cc533d401)** - Building a Full-Stack Technical Knowledge Base from Scratch: Monorepo + Next.js 14 + FastAPI
+
 ## 🔧 Development
 
 ### Adding New Packages
