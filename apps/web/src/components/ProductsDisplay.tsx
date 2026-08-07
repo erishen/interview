@@ -30,19 +30,46 @@ export default function ProductsDisplay() {
   
   const analytics = useAnalytics()
 
+  // 商品接口为公开接口，且 api.erishen.cn 已对 web.erishen.cn / admin.erishen.cn
+  // 开启 CORS（按来源精确回显，非 *）。同源代理（Vercel 函数跨境外网回源）偶发
+  // 不稳定，故代理失败时由浏览器直连 api.erishen.cn 兜底。
+  const FASTAPI_BASE =
+    process.env.NEXT_PUBLIC_FASTAPI_URL || 'https://api.erishen.cn'
+
+  const fetchProducts = async (): Promise<Product[]> => {
+    try {
+      const res = await fetch('/api/fastapi/items')
+      if (!res.ok) throw new Error(`proxy ${res.status}`)
+      const data = await res.json()
+      return (data as Product[]) || []
+    } catch (e) {
+      console.warn('商品列表代理获取失败，改直连 api.erishen.cn：', e)
+      const res = await fetch(`${FASTAPI_BASE}/items/`)
+      if (!res.ok) throw new Error(`direct ${res.status}`)
+      return (await res.json()) as Product[]
+    }
+  }
+
+  const fetchProductDetail = async (id: number): Promise<Product> => {
+    try {
+      const res = await fetch(`/api/fastapi/items/${id}`)
+      if (!res.ok) throw new Error(`proxy ${res.status}`)
+      return (await res.json()) as Product
+    } catch (e) {
+      console.warn(`商品${id}详情代理获取失败，改直连 api.erishen.cn：`, e)
+      const res = await fetch(`${FASTAPI_BASE}/items/${id}`)
+      if (!res.ok) throw new Error(`direct ${res.status}`)
+      return (await res.json()) as Product
+    }
+  }
+
   const loadProducts = async (retryCount = 0) => {
     setLoading(true)
     setError(null)
     try {
-      const response = await fetch('/api/fastapi/items')
-      const data = await response.json()
-
-      if (response.ok) {
-        setProducts(data || [])
-        setLoading(false)
-      } else {
-        throw new Error(`HTTP ${response.status}: ${data?.error || '加载商品失败'}`)
-      }
+      const data = await fetchProducts()
+      setProducts(data || [])
+      setLoading(false)
     } catch (err) {
       console.error('加载商品错误:', err)
       if (retryCount < 3) {
@@ -129,13 +156,8 @@ export default function ProductsDisplay() {
     
     setLoadingProductId(product.id)
     try {
-      const response = await fetch(`/api/fastapi/items/${product.id}`)
-      const data = await response.json()
-      if (response.ok) {
-        setSelectedProduct(data)
-      } else {
-        alert('加载商品详情失败')
-      }
+      const data = await fetchProductDetail(product.id)
+      setSelectedProduct(data)
     } catch (err) {
       alert('网络错误，无法加载商品详情')
     }

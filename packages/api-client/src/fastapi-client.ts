@@ -75,6 +75,34 @@ export function buildHeaders(
     }
   }
 
+  // 永远不转发以下头，避免：
+  // 1) 把前端会话 Cookie 泄漏给上游 API（安全隐患）
+  // 2) host / connection / content-length / accept-encoding / transfer-encoding 等
+  //    逐跳（hop-by-hop）头由 fetch 自行管理，转发反而可能触发压缩/解码边界问题
+  // 注：保留 x-forwarded-for / x-real-ip —— 上游据此按"真实访客 IP"限流，
+  //     比按代理出口 IP 限流更合理（否则所有经同一出口的访客共享一个限流桶）。
+  const DROP_HEADERS = new Set([
+    'cookie',
+    'host',
+    'connection',
+    'content-length',
+    'accept-encoding',
+    'transfer-encoding',
+    'referer',
+    'origin',
+    'accept',
+    'accept-language',
+    'pragma',
+    'cache-control',
+  ])
+  const DROP_PREFIXES = ['sec-fetch-', 'proxy-', 'x-vercel-', 'x-forwarded-proto', 'x-forwarded-host', 'x-forwarded-port']
+  for (const key of Object.keys(headers)) {
+    const lower = key.toLowerCase()
+    if (DROP_HEADERS.has(lower) || DROP_PREFIXES.some((p) => lower.startsWith(p))) {
+      delete headers[key]
+    }
+  }
+
   return headers
 }
 
@@ -359,7 +387,9 @@ export function createProxyResponse(response: any, corsEnabled: boolean = true) 
     if (typeof response.data === 'string') {
       responseBody = response.data
     } else {
-      responseBody = JSON.stringify(response.data)
+      // response.data 可能为 undefined（上游返回空/非 JSON 时被吞掉），
+      // 用 null 兜底，避免出现 200 + 空 body 的假成功
+      responseBody = JSON.stringify(response.data ?? null)
     }
   } else {
     // 对于其他类型的响应
