@@ -38,7 +38,11 @@ export default function ProductsDisplay() {
 
   const fetchProducts = async (): Promise<Product[]> => {
     try {
-      const res = await fetch(`${FASTAPI_BASE}/items/`)
+      const res = await fetch(`${FASTAPI_BASE}/items/`, {
+        // 要求上游返回未压缩明文，避免任何 gzip 边界（双层压缩/边缘重压）
+        // 导致浏览器解压失败而报 net::ERR_CONTENT_DECODING_FAILED
+        headers: { 'Accept-Encoding': 'identity' },
+      })
       if (!res.ok) throw new Error(`direct ${res.status}`)
       const data = await res.json()
       // 直连稳定；返回非空数组才算成功，避免空 body 被当成“正常空列表”
@@ -55,7 +59,9 @@ export default function ProductsDisplay() {
 
   const fetchProductDetail = async (id: number): Promise<Product> => {
     try {
-      const res = await fetch(`${FASTAPI_BASE}/items/${id}`)
+      const res = await fetch(`${FASTAPI_BASE}/items/${id}`, {
+        headers: { 'Accept-Encoding': 'identity' },
+      })
       if (!res.ok) throw new Error(`direct ${res.status}`)
       return (await res.json()) as Product
     } catch (e) {
