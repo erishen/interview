@@ -30,7 +30,7 @@
     "lusca": "catalog:",
     "next": "catalog:",
     "next-intl": "3",
-    "next-mdx-remote": "^5.0.0",
+    "next-mdx-remote": "^6.0.0",
     "postcss": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
