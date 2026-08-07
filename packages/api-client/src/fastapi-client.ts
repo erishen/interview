@@ -424,6 +424,13 @@ export function createProxyResponse(response: any, corsEnabled: boolean = true) 
       continue
     }
 
+    // 跳过 Content-Encoding：上游的 gzip/br 已由 fetch(undici) 自动解压，
+    // 此处 responseBody 已是明文 JSON；若透传该头，浏览器会按压缩格式解码明文
+    // body，导致 net::ERR_CONTENT_DECODING_FAILED。
+    if (lowerKey === 'content-encoding') {
+      continue
+    }
+
     // 对于 Set-Cookie，使用 append（支持多个同名 header）
     if (lowerKey === 'set-cookie') {
       const cookies = Array.isArray(value) ? value : [value]
