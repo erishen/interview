@@ -166,3 +166,6 @@ pnpm start
 ## 📄 License
 
 This project is licensed under the MIT License.
+
+## Related Articles
+- [Building a Full-Stack Knowledge Base Platform: Monorepo + Next.js 14 + FastAPI in Practice](https://erishen.cn/monorepo-nextjs-fastapi-knowledge-base/)

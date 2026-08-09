@@ -134,3 +134,6 @@ pnpm start
 ## 📄 License
 
 MIT License
+
+## 相关文章
+- [从零构建全栈技术知识库平台：Monorepo + Next.js 14 + FastAPI 实践](https://erishen.cn/building-fullstack-knowledge-base-platform-cn/)
