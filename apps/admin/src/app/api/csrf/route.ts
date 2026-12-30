@@ -20,7 +20,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
       const realIP = request.headers.get('x-real-ip')
       const cfConnectingIP = request.headers.get('cf-connecting-ip')
 
-      // 优先级：CF-Connecting-IP > X-Real-IP > X-Forwarded-For > req.ip > localhost
+      // 优先级：CF-Connecting-IP > X-Real-IP > X-Forwarded-For > localhost
       if (cfConnectingIP) {
         return cfConnectingIP.split(',')[0].trim()
       }
@@ -30,10 +30,6 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
       if (forwardedFor) {
         return forwardedFor.split(',')[0].trim()
       }
-      if (request.ip) {
-        return request.ip
-      }
-
       // 在开发环境中，如果都没有，返回开发环境的标识
       return process.env.NODE_ENV === 'development' ? '127.0.0.1' : 'unknown'
     }

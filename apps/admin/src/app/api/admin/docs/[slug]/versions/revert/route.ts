@@ -73,7 +73,7 @@ async function verifyAuth(request: NextRequest) {
 // 恢复到指定版本
 export async function POST(
   request: NextRequest,
-  { params }: { params: { slug: string } }
+  { params }: { params: Promise<{ slug: string }> }
 ) {
   const session = await verifyAuth(request)
   if (!session) {
@@ -81,7 +81,7 @@ export async function POST(
   }
 
   try {
-    const { slug } = params
+    const { slug } = await params
     const { version_id } = await request.json()
 
     // 验证 slug 格式

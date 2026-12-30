@@ -11,17 +11,14 @@ export const metadata: Metadata = {
   description: 'Admin dashboard for interview project',
 }
 
-export function generateStaticParams() {
-  return routing.locales.map((locale) => ({ locale }))
-}
-
 export default async function RootLayout({
-  children,
-  params: { locale }
+  children
 }: {
   children: React.ReactNode
-  params: { locale: string }
 }) {
+  // 根布局在 `[locale]` 之外，取不到 locale；静态导出/首屏语言用默认语言，
+  // 实际页面语言由 [locale] 段内的 next-intl 上下文决定。
+  const locale = routing.defaultLocale
   const messages = await getMessages()
 
   return (

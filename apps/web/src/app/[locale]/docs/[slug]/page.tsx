@@ -6,8 +6,9 @@ import { getTranslations } from 'next-intl/server';
 // 禁用静态生成，强制每次请求都动态渲染
 export const dynamic = 'force-dynamic';
 
-export default async function DocDetailPage({ params }: { params: { slug: string; locale: string } }) {
-  const content = await getDocBySlug(params.slug);
+export default async function DocDetailPage({ params }: { params: Promise<{ slug: string; locale: string }> }) {
+  const { slug } = await params;
+  const content = await getDocBySlug(slug);
   const t = await getTranslations('common');
 
   if (!content) {
@@ -29,7 +30,7 @@ export default async function DocDetailPage({ params }: { params: { slug: string
         <div className="container mx-auto px-4 py-16">
           <div className="max-w-2xl mx-auto text-center">
             <h1 className="text-3xl font-bold text-gray-900 mb-4">文档未找到</h1>
-            <p className="text-gray-600 mb-6">找不到名为 &quot;{params.slug}&quot; 的文档</p>
+            <p className="text-gray-600 mb-6">找不到名为 &quot;{slug}&quot; 的文档</p>
             <Link
               href="/docs"
               className="inline-block bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors"

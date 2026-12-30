@@ -159,7 +159,7 @@ async function saveVersion(slug: string, content: string, message: string, user:
 // 获取文档
 export async function GET(
   request: NextRequest,
-  { params }: { params: { slug: string } }
+  { params }: { params: Promise<{ slug: string }> }
 ) {
   // 公开访问，不需要登录验证
   // const session = await verifyAuth(request)
@@ -168,7 +168,7 @@ export async function GET(
   // }
 
   try {
-    const { slug } = params
+    const { slug } = await params
 
     // 验证 slug 格式
     const slugValidation = isValidSlug(slug)
@@ -226,7 +226,7 @@ export async function GET(
 // 更新文档
 export async function PUT(
   request: NextRequest,
-  { params }: { params: { slug: string } }
+  { params }: { params: Promise<{ slug: string }> }
 ) {
   const session = await verifyAuth(request)
   if (!session) {
@@ -234,7 +234,7 @@ export async function PUT(
   }
 
   try {
-    const { slug } = params
+    const { slug } = await params
     const { content, message = '更新文档' } = await request.json()
 
     if (!content) {
@@ -305,7 +305,7 @@ export async function PUT(
 // 删除文档
 export async function DELETE(
   request: NextRequest,
-  { params }: { params: { slug: string } }
+  { params }: { params: Promise<{ slug: string }> }
 ) {
   const session = await verifyAuth(request)
   if (!session) {
@@ -313,7 +313,7 @@ export async function DELETE(
   }
 
   try {
-    const { slug } = params
+    const { slug } = await params
 
     // 验证 slug 格式
     const slugValidation = isValidSlug(slug)
@@ -365,7 +365,7 @@ export async function DELETE(
 // 恢复文档（从回收站移回）
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { slug: string } }
+  { params }: { params: Promise<{ slug: string }> }
 ) {
   const session = await verifyAuth(request)
   if (!session) {
@@ -373,7 +373,7 @@ export async function PATCH(
   }
 
   try {
-    const { slug } = params
+    const { slug } = await params
     const { action } = await request.json()
 
     if (action !== 'restore') {

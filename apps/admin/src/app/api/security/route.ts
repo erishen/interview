@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { withLusca, AdminSecurityUtils } from '@/lib/lusca'
+import { clientIp } from '@/lib/client-ip'
 
 /**
  * 管理员安全测试 API 路由
@@ -12,7 +13,7 @@ async function handler(req: NextRequest): Promise<NextResponse> {
     // 记录安全检查事件
     AdminSecurityUtils.logSecurityEvent('SECURITY_CHECK', {
       userAgent: req.headers.get('user-agent'),
-      ip: req.ip || 'unknown'
+      ip: clientIp(req)
     })
     
     // 返回安全状态信息

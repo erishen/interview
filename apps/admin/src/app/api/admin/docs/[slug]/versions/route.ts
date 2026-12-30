@@ -76,7 +76,7 @@ async function verifyAuth(request: NextRequest) {
 // 获取文档版本列表
 export async function GET(
   request: NextRequest,
-  { params }: { params: { slug: string } }
+  { params }: { params: Promise<{ slug: string }> }
 ) {
   const session = await verifyAuth(request)
   if (!session) {
@@ -84,7 +84,7 @@ export async function GET(
   }
 
   try {
-    const { slug } = params
+    const { slug } = await params
 
     // 验证 slug 格式
     const slugValidation = isValidSlug(slug)

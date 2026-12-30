@@ -73,7 +73,7 @@ async function verifyAuth(request: NextRequest) {
 // 获取单个版本详情
 export async function GET(
   request: NextRequest,
-  { params }: { params: { slug: string; versionId: string } }
+  { params }: { params: Promise<{ slug: string; versionId: string }> }
 ) {
   const session = await verifyAuth(request)
   if (!session) {
@@ -81,7 +81,7 @@ export async function GET(
   }
 
   try {
-    const { slug, versionId } = params
+    const { slug, versionId } = await params
 
     // 验证 slug 格式
     const slugValidation = isValidSlug(slug)
