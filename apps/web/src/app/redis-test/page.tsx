@@ -86,10 +86,11 @@ export default function RedisTestPage() {
 
         <div className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="redis-key">
               Key
             </label>
             <input
+              id="redis-key"
               type="text"
               value={key}
               onChange={(e) => setKey(e.target.value)}
@@ -99,10 +100,11 @@ export default function RedisTestPage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">
+            <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="redis-value">
               Value
             </label>
             <input
+              id="redis-value"
               type="text"
               value={value}
               onChange={(e) => setValue(e.target.value)}

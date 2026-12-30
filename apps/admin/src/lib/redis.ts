@@ -9,7 +9,7 @@ const getRedisConfig = (): { host: string; port: number; password: string | unde
 })
 
 // Check if Redis should be used (not in build or Vercel without Redis)
-const shouldUseRedis = (): boolean => {
+export function shouldUseRedis(): boolean {
   const isBuildTime = process.env.NEXT_PHASE === 'phase-production-build'
   const isVercel = process.env.VERCEL === '1'
   const hasRedisConfig = process.env.REDIS_HOST || process.env.REDIS_URL

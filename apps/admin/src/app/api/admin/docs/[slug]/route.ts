@@ -6,12 +6,12 @@ import * as path from 'path'
 import {
   isKVConfigured,
   getDoc as kvGetDoc,
-  createDoc as kvCreateDoc,
+  createDoc as _kvCreateDoc,
   updateDoc as kvUpdateDoc,
   deleteDoc as kvDeleteDoc,
   getTrashDocs as kvGetTrashDocs,
   restoreDoc as kvRestoreDoc,
-  deleteFromTrash as kvDeleteFromTrash
+  deleteFromTrash as _kvDeleteFromTrash
 } from '@/lib/kv-store'
 import {
   isSupabaseConfigured,
@@ -20,7 +20,7 @@ import {
   deleteDoc as supabaseDeleteDoc,
   getTrashDocs as supabaseGetTrashDocs,
   restoreDoc as supabaseRestoreDoc,
-  deleteFromTrash as supabaseDeleteFromTrash
+  deleteFromTrash as _supabaseDeleteFromTrash
 } from '@/lib/supabase-store'
 import { getDocsDir } from '@/lib/docs-path'
 
@@ -218,7 +218,7 @@ export async function GET(
       success: true,
       doc,
     }))
-  } catch (error) {
+  } catch {
     return setCorsHeaders(NextResponse.json({ success: false, error: 'Failed to load document' }, { status: 500 }))
   }
 }
@@ -297,7 +297,7 @@ export async function PUT(
     } else {
       return setCorsHeaders(NextResponse.json({ success: false, error: 'Failed to update document' }, { status: 500 }))
     }
-  } catch (error) {
+  } catch {
     return setCorsHeaders(NextResponse.json({ success: false, error: 'Failed to update document' }, { status: 500 }))
   }
 }
@@ -357,7 +357,7 @@ export async function DELETE(
     } else {
       return setCorsHeaders(NextResponse.json({ success: false, error: 'Failed to delete document' }, { status: 500 }))
     }
-  } catch (error) {
+  } catch {
     return setCorsHeaders(NextResponse.json({ success: false, error: 'Failed to delete document' }, { status: 500 }))
   }
 }
@@ -433,7 +433,7 @@ export async function PATCH(
     } else {
       return setCorsHeaders(NextResponse.json({ success: false, error: 'Failed to restore document' }, { status: 500 }))
     }
-  } catch (error) {
+  } catch {
     return setCorsHeaders(NextResponse.json({ success: false, error: 'Failed to restore document' }, { status: 500 }))
   }
 }

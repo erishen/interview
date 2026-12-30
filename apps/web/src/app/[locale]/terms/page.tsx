@@ -1,3 +1,4 @@
+import Link from 'next/link'
 export default function TermsPage() {
   return (
     <div className="max-w-4xl mx-auto py-12 px-4">
@@ -9,7 +10,7 @@ export default function TermsPage() {
         <section>
           <h2 className="text-2xl font-semibold mb-4">1. 引言</h2>
           <p className="text-gray-700">
-            欢迎使用我们的服务。这些服务条款（"条款"）规定了您使用我们网站和相关服务的规则和条件。
+            欢迎使用我们的服务。这些服务条款（&quot;条款&quot;）规定了您使用我们网站和相关服务的规则和条件。
             使用我们的服务即表示您同意这些条款。
           </p>
         </section>
@@ -167,7 +168,7 @@ export default function TermsPage() {
             在法律允许的最大范围内：
           </p>
           <ul className="list-disc list-inside space-y-2 text-gray-700">
-            <li>服务按"原样"和"可用"基础提供，不提供任何明示或暗示的保证</li>
+            <li>服务按&quot;原样&quot;和&quot;可用&quot;基础提供，不提供任何明示或暗示的保证</li>
             <li>我们不保证服务满足您的特定要求</li>
             <li>我们不保证服务将不间断、及时、安全或无错误</li>
             <li>我们不对因使用或无法使用服务而造成的任何间接、附带、特殊或后果性损害负责</li>
@@ -208,7 +209,7 @@ export default function TermsPage() {
               <h3 className="font-medium mb-2">12.1 用户终止</h3>
               <p className="text-gray-700">
                 您可以随时停止使用我们的服务。如果您有账户，您可以通过联系我们要求数据删除或账户注销。
-                访问 <a href="/user-rights" className="text-blue-600 hover:underline">用户权利页面</a> 了解更多信息。
+                访问 <Link href="/user-rights" className="text-blue-600 hover:underline">用户权利页面</Link> 了解更多信息。
               </p>
             </div>
             
@@ -236,9 +237,9 @@ export default function TermsPage() {
           <div className="p-4 bg-blue-50 rounded">
             <p className="text-gray-700">
               使用我们的服务即表示您同意我们按照
-              <a href="/privacy" className="text-blue-600 hover:underline">
+              <Link href="/privacy" className="text-blue-600 hover:underline">
                 隐私政策
-              </a>
+              </Link>
               收集和使用您的信息。
             </p>
           </div>

@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
+import * as crypto from 'node:crypto'
 import bcrypt from 'bcryptjs'
 import { rateLimiters } from '@/lib/rate-limit'
 
@@ -6,7 +7,6 @@ import { rateLimiters } from '@/lib/rate-limit'
  * 安全的随机令牌生成器
  */
 function generateSecureToken(): string {
-  const crypto = require('crypto')
   return crypto.randomBytes(32).toString('hex')
 }
 

@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
  * CSRF Token API 路由
  * 用于生成和验证 CSRF Token
  */
-export async function GET(req: NextRequest): Promise<NextResponse> {
+export async function GET(): Promise<NextResponse> {
   try {
     // 生成新的 CSRF Token
     const token = CSRFProtection.generateToken()
@@ -29,7 +29,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     })
     
     return response
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: 'Failed to generate CSRF token' },
       { status: 500 }
@@ -63,7 +63,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       message: 'CSRF token is valid',
       timestamp: new Date().toISOString(),
     })
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: 'Failed to validate CSRF token' },
       { status: 500 }

@@ -3,12 +3,11 @@ import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import * as fs from 'fs'
 import * as path from 'path'
-import { getDocsDir, getWritableDocsDir, ensureDocsSubdir, initializeWritableDocs } from '@/lib/docs-path'
+import { getWritableDocsDir, ensureDocsSubdir, initializeWritableDocs } from '@/lib/docs-path'
 
 // 初始化可写的 docs 目录（仅在 Vercel 生产环境）
 initializeWritableDocs()
 
-const DOCS_DIR = getDocsDir() // 只读目录
 const WRITABLE_DOCS_DIR = getWritableDocsDir() // 可写目录
 const VERSIONS_DIR = ensureDocsSubdir('.versions') || path.join(WRITABLE_DOCS_DIR, '.versions')
 

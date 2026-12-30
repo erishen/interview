@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import createMiddleware from 'next-intl/middleware'
-import { locales, type Locale } from './i18n/request'
+import { locales } from './i18n/request'
 
 // 创建 next-intl 中间件
 const intlMiddleware = createMiddleware({

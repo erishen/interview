@@ -460,12 +460,21 @@ export default function DocEditorPage() {
                       {docs.map((doc, index) => (
                         <div
                           key={showTrash ? `${doc.slug}-${index}` : doc.slug}
+                          role="button"
+                          tabIndex={showTrash ? -1 : 0}
+                          aria-disabled={showTrash}
                           className={`p-4 rounded-lg border transition-all group hover:shadow-md ${
                             selectedDoc?.slug === doc.slug
                               ? 'bg-blue-50 border-blue-300 shadow-md'
                               : 'bg-white border-gray-200 hover:bg-gray-50 hover:border-blue-200'
                           } ${showTrash ? 'cursor-default' : 'cursor-pointer'}`}
                           onClick={() => !showTrash && loadDocContent(doc.slug)}
+                          onKeyDown={(e) => {
+                            if (!showTrash && (e.key === 'Enter' || e.key === ' ')) {
+                              e.preventDefault()
+                              loadDocContent(doc.slug)
+                            }
+                          }}
                         >
                           <div className="flex justify-between items-start">
                             <div className="flex-1 min-w-0">
@@ -533,7 +542,7 @@ export default function DocEditorPage() {
                       <div className="text-6xl mb-4">🔒</div>
                       <h3 className="text-xl font-semibold text-gray-900 mb-2">回收站模式</h3>
                       <p className="text-gray-600 mb-4">回收站中的文档无法查看或编辑</p>
-                      <p className="text-sm text-gray-500">点击文档卡片右侧的"↩"按钮恢复文档到正常列表</p>
+                      <p className="text-sm text-gray-500">点击文档卡片右侧的&quot;↩&quot;按钮恢复文档到正常列表</p>
                     </div>
                   </Card>
                 ) : selectedDoc ? (
@@ -613,8 +622,8 @@ export default function DocEditorPage() {
             <h3 className="text-2xl font-bold text-gray-900 mb-6">📝 创建新文档</h3>
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">文件名</label>
-                <Input
+                <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="fld-616">文件名</label>
+                <Input id="fld-616"
                   value={newDocSlug}
                   onChange={(e) => setNewDocSlug(e.target.value)}
                   placeholder="my-doc"
@@ -623,8 +632,8 @@ export default function DocEditorPage() {
                 <p className="text-xs text-gray-500 mt-1">只允许小写字母、数字和连字符</p>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-2">标题</label>
-                <Input
+                <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="fld-626">标题</label>
+                <Input id="fld-626"
                   value={newDocTitle}
                   onChange={(e) => setNewDocTitle(e.target.value)}
                   placeholder="我的新文档"
@@ -656,7 +665,7 @@ export default function DocEditorPage() {
               <div className="text-5xl mb-4">🗑️</div>
               <h3 className="text-xl font-bold text-gray-900 mb-2">确认删除</h3>
               <p className="text-gray-600 mb-6">
-                确定要删除文档 <strong>"{docToDelete.title}"</strong> 吗？
+                确定要删除文档 <strong>&quot;{docToDelete.title}&quot;</strong> 吗？
                 <br />
                 <span className="text-sm text-red-600">此操作不可恢复！</span>
               </p>
@@ -746,9 +755,27 @@ export default function DocEditorPage() {
                       const isCompareSelected2 = compareVersion2?.id === version.id
                       const isSelected = !compareMode && selectedVersion?.id === version.id
 
+                      const selectVersion = () => {
+                        if (compareMode) {
+                          if (!compareVersion1) {
+                            setCompareVersion1(version)
+                          } else if (!compareVersion2 && compareVersion1.id !== version.id) {
+                            setCompareVersion2(version)
+                          } else if (compareVersion1?.id === version.id) {
+                            setCompareVersion1(null)
+                          } else if (compareVersion2?.id === version.id) {
+                            setCompareVersion2(null)
+                          }
+                        } else {
+                          setSelectedVersion(version)
+                        }
+                      }
+
                       return (
                         <div
                           key={version.id}
+                          role="button"
+                          tabIndex={0}
                           className={`p-4 rounded-lg border transition-all cursor-pointer ${
                             isSelected
                               ? 'bg-blue-50 border-blue-300'
@@ -756,19 +783,11 @@ export default function DocEditorPage() {
                               ? 'bg-green-50 border-green-300'
                               : 'bg-white border-gray-200 hover:border-blue-300 hover:shadow-md'
                           }`}
-                          onClick={() => {
-                            if (compareMode) {
-                              if (!compareVersion1) {
-                                setCompareVersion1(version)
-                              } else if (!compareVersion2 && compareVersion1.id !== version.id) {
-                                setCompareVersion2(version)
-                              } else if (compareVersion1?.id === version.id) {
-                                setCompareVersion1(null)
-                              } else if (compareVersion2?.id === version.id) {
-                                setCompareVersion2(null)
-                              }
-                            } else {
-                              setSelectedVersion(version)
+                          onClick={selectVersion}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault()
+                              selectVersion()
                             }
                           }}
                         >

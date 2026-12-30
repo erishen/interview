@@ -1,3 +1,4 @@
+import Link from 'next/link'
 export default function PrivacyPage() {
   return (
     <div className="max-w-4xl mx-auto py-12 px-4">
@@ -115,8 +116,8 @@ export default function PrivacyPage() {
           <div className="bg-blue-50 p-4 rounded mb-4">
             <h3 className="font-medium mb-2">Cookie 同意管理</h3>
             <ul className="list-disc list-inside space-y-1 text-gray-700">
-              <li>访问 <a href="/user-rights" className="text-blue-600 hover:underline">用户权利页面</a></li>
-              <li>点击 "撤回同意" 按钮</li>
+              <li>访问 <Link href="/user-rights" className="text-blue-600 hover:underline">用户权利页面</Link></li>
+              <li>点击 &quot;撤回同意&quot; 按钮</li>
               <li>选择您偏好的 Cookie 设置</li>
             </ul>
           </div>
@@ -129,9 +130,9 @@ export default function PrivacyPage() {
               <h3 className="font-medium mb-2">🔍 访问权</h3>
               <p className="text-gray-700">
                 您有权查看我们存储的您的所有个人信息。
-                <a href="/user-rights" className="text-blue-600 hover:underline">
+                <Link href="/user-rights" className="text-blue-600 hover:underline">
                   请在此页面请求访问 →
-                </a>
+                </Link>
               </p>
             </div>
 
@@ -139,9 +140,9 @@ export default function PrivacyPage() {
               <h3 className="font-medium mb-2">📤 导出权</h3>
               <p className="text-gray-700">
                 您有权以机器可读格式导出您的数据。
-                <a href="/user-rights" className="text-blue-600 hover:underline">
+                <Link href="/user-rights" className="text-blue-600 hover:underline">
                   请在此页面请求导出 →
-                </a>
+                </Link>
               </p>
             </div>
 
@@ -149,9 +150,9 @@ export default function PrivacyPage() {
               <h3 className="font-medium mb-2">🗑️ 删除权</h3>
               <p className="text-gray-700">
                 您有权要求删除您的所有个人数据。
-                <a href="/user-rights" className="text-blue-600 hover:underline">
+                <Link href="/user-rights" className="text-blue-600 hover:underline">
                   请在此页面请求删除 →
-                </a>
+                </Link>
               </p>
             </div>
 
@@ -159,9 +160,9 @@ export default function PrivacyPage() {
               <h3 className="font-medium mb-2">🔄 撤回权</h3>
               <p className="text-gray-700">
                 您有权随时撤回您的 Cookie 同意。
-                <a href="/user-rights" className="text-blue-600 hover:underline">
+                <Link href="/user-rights" className="text-blue-600 hover:underline">
                   请在此页面管理设置 →
-                </a>
+                </Link>
               </p>
             </div>
           </div>

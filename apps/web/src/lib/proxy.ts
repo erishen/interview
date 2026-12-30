@@ -4,7 +4,7 @@
  */
 
 import { NextRequest, NextResponse } from 'next/server'
-import { fastApiClient, buildFastApiUrl, buildHeaders, createProxyResponse } from '@interview/api-client'
+import { fastApiClient, buildHeaders, createProxyResponse } from '@interview/api-client'
 
 export interface ProxyOptions {
   includeQueryParams?: boolean
@@ -22,7 +22,7 @@ export async function proxyToFastApi(
   params: { path: string[] },
   options: ProxyOptions = {}
 ): Promise<NextResponse> {
-  const { includeQueryParams = false, enableRedirectHandling = false, strictHeaders = false } = options
+  const { includeQueryParams = false, strictHeaders = false } = options
 
   try {
     const headers = buildHeaders({ headers: Object.fromEntries(request.headers.entries()) }, strictHeaders)
@@ -37,14 +37,16 @@ export async function proxyToFastApi(
           query: includeQueryParams ? Object.fromEntries(new URL(request.url).searchParams) : undefined,
         })
         break
-      case 'POST':
+      case 'POST': {
         const postBody = await request.text()
         response = await fastApiClient.post(params.path, postBody, { headers })
         break
-      case 'PUT':
+      }
+      case 'PUT': {
         const putBody = await request.text()
         response = await fastApiClient.put(params.path, putBody, { headers })
         break
+      }
       case 'DELETE':
         response = await fastApiClient.delete(params.path, { headers })
         break

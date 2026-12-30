@@ -157,10 +157,10 @@ export default function CSRFTestPage() {
           <h2 className="text-xl font-semibold mb-4">测试数据</h2>
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="fld-160">
                 测试消息
               </label>
-              <Input
+              <Input id="fld-160"
                 value={testData}
                 onChange={(e) => setTestData(e.target.value)}
                 placeholder="输入测试消息..."

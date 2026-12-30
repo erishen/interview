@@ -60,14 +60,16 @@ export async function proxyToFastApi(
           query: includeQueryParams ? Object.fromEntries(new URL(request.url).searchParams) : undefined,
         })
         break
-      case 'POST':
+      case 'POST': {
         const postBody = await request.text()
         response = await client.post(params.path, postBody, { headers: proxyHeaders })
         break
-      case 'PUT':
+      }
+      case 'PUT': {
         const putBody = await request.text()
         response = await client.put(params.path, putBody, { headers: proxyHeaders })
         break
+      }
       case 'DELETE':
         response = await client.delete(params.path, { headers: proxyHeaders })
         break

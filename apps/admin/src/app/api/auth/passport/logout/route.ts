@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 
-export async function POST(request: NextRequest) {
+export async function POST(_request: NextRequest) {
   try {
     // Clear any session data
     // In a real app, you'd clear the session/JWT token here
@@ -9,7 +9,7 @@ export async function POST(request: NextRequest) {
       success: true,
       message: 'Logged out successfully'
     })
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: 'Logout failed' },
       { status: 500 }

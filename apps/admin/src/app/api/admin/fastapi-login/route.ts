@@ -128,7 +128,7 @@ export async function POST(request: NextRequest) {
     let data: any
     try {
       data = JSON.parse(responseText)
-    } catch (e) {
+    } catch {
       console.error('[FastAPI Login] Failed to parse response:', responseText)
       return NextResponse.json({
         error: 'Failed to parse FastAPI response',

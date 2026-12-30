@@ -7,7 +7,7 @@ export type Locale = (typeof locales)[number];
 
 export default getRequestConfig(async ({requestLocale}) => {
   // 验证传入的 locale 是否有效
-  let locale = await requestLocale;
+  const locale = await requestLocale;
   
   if (!locale || !locales.includes(locale as Locale)) {
     notFound();

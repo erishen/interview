@@ -28,13 +28,13 @@ export const LoginForm: Story = {
       
       <form className="space-y-4">
         <div>
-          <label className="block text-sm font-medium mb-1">Email</label>
-          <Input type="email" placeholder="Enter your email" />
+          <label className="block text-sm font-medium mb-1" htmlFor="signin-email">Email</label>
+          <Input id="signin-email" type="email" placeholder="Enter your email" />
         </div>
         
         <div>
-          <label className="block text-sm font-medium mb-1">Password</label>
-          <Input type="password" placeholder="Enter your password" />
+          <label className="block text-sm font-medium mb-1" htmlFor="signin-password">Password</label>
+          <Input id="signin-password" type="password" placeholder="Enter your password" />
         </div>
         
         <div className="flex items-center justify-between">
@@ -42,7 +42,7 @@ export const LoginForm: Story = {
             <input type="checkbox" className="mr-2" />
             <span className="text-sm">Remember me</span>
           </label>
-          <a href="#" className="text-sm text-blue-600 hover:underline">
+          <a href="https://example.com/forgot-password" className="text-sm text-blue-600 hover:underline">
             Forgot password?
           </a>
         </div>
@@ -51,8 +51,8 @@ export const LoginForm: Story = {
         
         <div className="text-center">
           <span className="text-sm text-gray-600">
-            Don't have an account?{' '}
-            <a href="#" className="text-blue-600 hover:underline">
+            Don&apos;t have an account?{' '}
+            <a href="https://example.com/signup" className="text-blue-600 hover:underline">
               Sign up
             </a>
           </span>
@@ -67,34 +67,35 @@ export const ContactForm: Story = {
     <Card className="p-8 w-full max-w-md">
       <div className="mb-6">
         <h2 className="text-2xl font-bold mb-2">Get in Touch</h2>
-        <p className="text-gray-600">We'd love to hear from you</p>
+        <p className="text-gray-600">We&apos;d love to hear from you</p>
       </div>
       
       <form className="space-y-4">
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium mb-1">First Name</label>
-            <Input placeholder="John" />
+            <label className="block text-sm font-medium mb-1" htmlFor="contact-first-name">First Name</label>
+            <Input id="contact-first-name" placeholder="John" />
           </div>
           <div>
-            <label className="block text-sm font-medium mb-1">Last Name</label>
-            <Input placeholder="Doe" />
+            <label className="block text-sm font-medium mb-1" htmlFor="contact-last-name">Last Name</label>
+            <Input id="contact-last-name" placeholder="Doe" />
           </div>
         </div>
         
         <div>
-          <label className="block text-sm font-medium mb-1">Email</label>
-          <Input type="email" placeholder="john@example.com" />
+          <label className="block text-sm font-medium mb-1" htmlFor="contact-email">Email</label>
+          <Input id="contact-email" type="email" placeholder="john@example.com" />
         </div>
         
         <div>
-          <label className="block text-sm font-medium mb-1">Subject</label>
-          <Input placeholder="How can we help?" />
+          <label className="block text-sm font-medium mb-1" htmlFor="contact-subject">Subject</label>
+          <Input id="contact-subject" placeholder="How can we help?" />
         </div>
         
         <div>
-          <label className="block text-sm font-medium mb-1">Message</label>
+          <label className="block text-sm font-medium mb-1" htmlFor="contact-message">Message</label>
           <textarea
+            id="contact-message"
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
             rows={4}
             placeholder="Tell us more about your inquiry..."

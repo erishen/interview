@@ -186,7 +186,7 @@ export async function GET(request: NextRequest) {
     }
 
     return setCorsHeaders(NextResponse.json({ success: true, docs, isTrash: trash }))
-  } catch (error) {
+  } catch {
     return setCorsHeaders(NextResponse.json({ success: false, error: 'Failed to load docs' }, { status: 500 }))
   }
 }
@@ -245,7 +245,7 @@ export async function POST(request: NextRequest) {
     } else {
       return setCorsHeaders(NextResponse.json({ success: false, error: 'Failed to create document' }, { status: 500 }))
     }
-  } catch (error) {
+  } catch {
     return setCorsHeaders(NextResponse.json({ success: false, error: 'Failed to create document' }, { status: 500 }))
   }
 }

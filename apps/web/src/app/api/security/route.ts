@@ -48,7 +48,7 @@ async function handler(req: NextRequest): Promise<NextResponse> {
         { error: 'Invalid input' },
         { status: 400 }
       )
-    } catch (error) {
+    } catch {
       return NextResponse.json(
         { error: 'Invalid JSON' },
         { status: 400 }

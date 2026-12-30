@@ -178,7 +178,7 @@ export default function ApiIntegrationPage() {
         let errorData
         try {
           errorData = await response.json()
-        } catch (e) {
+        } catch {
           errorData = { detail: response.statusText }
         }
         // 确保错误消息始终是字符串
@@ -472,7 +472,7 @@ export default function ApiIntegrationPage() {
           // 设置一个标志 token 表示已登录（虽然实际认证是通过 cookie）
           setToken('authenticated')
         }
-      } catch (error) {
+      } catch {
         // 未登录，忽略错误
         console.log('未通过 cookie 认证')
       }
@@ -528,20 +528,20 @@ export default function ApiIntegrationPage() {
             {!token ? (
               <div className="space-y-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="fld-531">
                     用户名
                   </label>
-                  <Input
+                  <Input id="fld-531"
                     value={loginForm.username}
                     onChange={(e) => setLoginForm({...loginForm, username: e.target.value})}
                     placeholder="输入用户名"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="fld-541">
                     密码
                   </label>
-                  <Input
+                  <Input id="fld-541"
                     type="password"
                     value={loginForm.password}
                     onChange={(e) => setLoginForm({...loginForm, password: e.target.value})}

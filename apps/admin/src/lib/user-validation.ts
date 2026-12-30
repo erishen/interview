@@ -4,7 +4,6 @@
  */
 
 import { validateEmail, validatePassword } from '@interview/utils'
-import { User } from '@interview/types'
 
 export interface CreateUserData {
   email: string

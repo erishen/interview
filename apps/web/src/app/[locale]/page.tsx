@@ -20,7 +20,6 @@ export default function HomePage() {
   const tFooter = useTranslations('footer');
   const tCommon = useTranslations('common');
   const tNav = useTranslations('nav');
-  const tLang = useTranslations('language');
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100">

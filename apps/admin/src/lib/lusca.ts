@@ -1,3 +1,4 @@
+import * as crypto from 'node:crypto'
 import lusca from 'lusca'
 import { NextRequest, NextResponse } from 'next/server'
 
@@ -121,7 +122,6 @@ export class CSRFProtection {
    * 使用 crypto 生成安全的随机字符串
    */
   private static generateSecureRandom(length: number = 32): string {
-    const crypto = require('crypto')
     return crypto.randomBytes(Math.ceil(length / 2)).toString('hex').slice(0, length)
   }
 
@@ -129,7 +129,6 @@ export class CSRFProtection {
    * 使用 HMAC 生成安全的 CSRF Token
    */
   static generateToken(): string {
-    const crypto = require('crypto')
     const timestamp = Date.now().toString()
     const randomBytes = crypto.randomBytes(16).toString('hex')
 
@@ -147,8 +146,7 @@ export class CSRFProtection {
    */
   static validateToken(token: string): boolean {
     try {
-      const crypto = require('crypto')
-      const decoded = Buffer.from(token, 'base64').toString('utf-8')
+        const decoded = Buffer.from(token, 'base64').toString('utf-8')
       const parts = decoded.split(':')
 
       if (parts.length !== 3) {
@@ -262,7 +260,6 @@ export const AdminSecurityUtils = {
    * 使用 crypto 生成安全的随机字符串
    */
   generateSecureRandom(length: number = 32): string {
-    const crypto = require('crypto')
     return crypto.randomBytes(Math.ceil(length / 2)).toString('hex').slice(0, length)
   },
 

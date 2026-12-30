@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { DataTable, Column } from '@/components/data-table';
 
 // 类型定义（与 ProductsDisplay 组件一致）
@@ -21,7 +21,7 @@ export default function DataTableDemoPage() {
   const [error, setError] = useState<string | null>(null);
 
   // 加载产品数据
-  const loadProducts = async (retryCount = 0) => {
+  const loadProducts = useCallback(async function load(retryCount = 0) {
     setLoading(true);
     setError(null);
     try {
@@ -38,13 +38,13 @@ export default function DataTableDemoPage() {
       console.error('加载商品错误:', err);
       if (retryCount < 3) {
         // 重试最多3次，间隔1秒
-        setTimeout(() => loadProducts(retryCount + 1), 1000);
+        setTimeout(() => load(retryCount + 1), 1000);
       } else {
         setError(err instanceof Error ? err.message : '网络错误，无法加载商品');
         setLoading(false);
       }
     }
-  };
+  }, []);
 
   useEffect(() => {
     // 添加延迟，确保 FastAPI 后端完全启动
@@ -53,7 +53,7 @@ export default function DataTableDemoPage() {
     }, 500);
 
     return () => clearTimeout(timer);
-  }, []);
+  }, [loadProducts]);
 
   const columns: Array<Column<Product>> = [
     {

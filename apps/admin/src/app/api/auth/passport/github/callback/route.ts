@@ -10,7 +10,7 @@ export async function GET(request: NextRequest): Promise<Response> {
       passport.authenticate('github', {
         failureRedirect: '/auth/signin?error=github_auth_failed'
       })(request as any, {
-        redirect: (url: string) => {
+        redirect: (_url: string) => {
           // On successful authentication, redirect to dashboard
           resolve(NextResponse.redirect(new URL('/dashboard', request.url)))
         }
@@ -22,7 +22,7 @@ export async function GET(request: NextRequest): Promise<Response> {
         }
       })
     })
-  } catch (error) {
+  } catch {
     return NextResponse.redirect(new URL('/auth/signin?error=github_auth_failed', request.url))
   }
 }

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import Link from 'next/link'
 import { useSession } from 'next-auth/react'
 
 interface RedisHealthStatus {
@@ -257,12 +258,12 @@ export default function RedisTestPage() {
                   </div>
 
                   <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                    <a
+                    <Link
                       href="/auth/signin"
                       className="px-6 py-3 bg-blue-600 text-white rounded-md hover:bg-blue-700 text-center"
                     >
                       Sign In
-                    </a>
+                    </Link>
                     <button
                       onClick={() => setBypassAuth(true)}
                       className="px-6 py-3 bg-gray-600 text-white rounded-md hover:bg-gray-700"
@@ -403,10 +404,10 @@ export default function RedisTestPage() {
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="fld-406">
                     Cache Key
                   </label>
-                  <input
+                  <input id="fld-406"
                     type="text"
                     value={cacheKey}
                     onChange={(e) => setCacheKey(e.target.value)}
@@ -415,10 +416,10 @@ export default function RedisTestPage() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
+                  <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="fld-418">
                     TTL (seconds)
                   </label>
-                  <input
+                  <input id="fld-418"
                     type="number"
                     value={cacheTtl}
                     onChange={(e) => setCacheTtl(parseInt(e.target.value) || 300)}
@@ -429,10 +430,10 @@ export default function RedisTestPage() {
               </div>
 
               <div className="mb-4">
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="fld-432">
                   Cache Value
                 </label>
-                <textarea
+                <textarea id="fld-432"
                   value={cacheValue}
                   onChange={(e) => setCacheValue(e.target.value)}
                   className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"

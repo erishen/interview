@@ -14,7 +14,7 @@ export async function GET(request: NextRequest): Promise<Response> {
         resolve(NextResponse.json({ error: 'Authentication failed' }, { status: 500 }))
       })
     })
-  } catch (error) {
+  } catch {
     return NextResponse.json(
       { error: 'Authentication error' },
       { status: 500 }

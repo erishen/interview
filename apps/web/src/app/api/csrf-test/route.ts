@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { withLusca, SecurityUtils } from '@/lib/lusca'
+import { withLusca } from '@/lib/lusca'
 
 // 强制动态渲染，避免静态生成错误
 export const dynamic = 'force-dynamic';

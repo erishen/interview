@@ -343,7 +343,7 @@ const DataTable: React.FC = () => {
 
   // 过滤和排序
   const filteredAndSortedUsers = useMemo(() => {
-    let filtered = users.filter(user =>
+    const filtered = users.filter(user =>
       user.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       user.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
       user.department.toLowerCase().includes(searchTerm.toLowerCase()) ||

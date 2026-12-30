@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useState, useEffect } from 'react'
 import { Button } from '@interview/ui'
 import { useGoogleAnalytics } from '@/hooks/useGoogleAnalytics'
@@ -11,7 +12,7 @@ interface ConsentState {
   hasDecided: boolean
 }
 
-export default function CookieConsent() {
+function CookieConsentInner() {
   const [mounted, setMounted] = useState(false)
   const [showDetails, setShowDetails] = useState(false)
   const [consent, setConsent] = useState<ConsentState>({
@@ -21,15 +22,7 @@ export default function CookieConsent() {
     hasDecided: false,
   })
 
-  // 检查是否启用分析功能
-  const ENABLE_ANALYTICS = process.env.NEXT_PUBLIC_ENABLE_ANALYTICS === 'true'
-
   const { trackCustomEvent } = useGoogleAnalytics()
-
-  // 如果未启用分析功能，不显示 Cookie 弹窗
-  if (!ENABLE_ANALYTICS) {
-    return null
-  }
 
   // 组件挂载后读取 localStorage，避免 hydration 错误
   useEffect(() => {
@@ -205,14 +198,24 @@ export default function CookieConsent() {
 
         {/* 底部链接 */}
         <div className="mt-2 pt-2 border-t flex justify-between text-xs text-gray-500">
-          <a href="/privacy" className="hover:text-blue-600">
+          <Link href="/privacy" className="hover:text-blue-600">
             隐私政策
-          </a>
-          <a href="/terms" className="hover:text-blue-600">
+          </Link>
+          <Link href="/terms" className="hover:text-blue-600">
             服务条款
-          </a>
+          </Link>
         </div>
       </div>
     </div>
   )
+}
+
+/**
+ * 开关判断放在外层组件，避免在 hooks 之后提前 return
+ * （react-hooks/rules-of-hooks）。
+ */
+export default function CookieConsent() {
+  const ENABLE_ANALYTICS = process.env.NEXT_PUBLIC_ENABLE_ANALYTICS === 'true'
+  if (!ENABLE_ANALYTICS) return null
+  return <CookieConsentInner />
 }

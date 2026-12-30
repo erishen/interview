@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { Card, Button } from '@interview/ui'
 import { useAnalytics } from '@/hooks/useAnalytics'
 
@@ -19,6 +19,8 @@ interface CartItem extends Product {
   quantity: number
 }
 
+const FASTAPI_BASE = process.env.NEXT_PUBLIC_FASTAPI_URL || 'https://api.erishen.cn'
+
 export default function ProductsDisplay() {
   const [products, setProducts] = useState<Product[]>([])
   const [loading, setLoading] = useState(true)
@@ -33,10 +35,7 @@ export default function ProductsDisplay() {
   // 商品接口为公开接口，api.erishen.cn 需对 web.erishen.cn / admin.erishen.cn
   // 开启 CORS（按来源精确回显，非 *）。浏览器直连 api.erishen.cn 走国内链路、稳定，
   // 故「直连优先、同源代理兜底」：代理（Vercel 函数跨境外网回源）偶发空 body 时再退回代理。
-  const FASTAPI_BASE =
-    process.env.NEXT_PUBLIC_FASTAPI_URL || 'https://api.erishen.cn'
-
-  const fetchProducts = async (): Promise<Product[]> => {
+  const fetchProducts = useCallback(async (): Promise<Product[]> => {
     try {
       const res = await fetch(`${FASTAPI_BASE}/items/`, {
         // 要求上游返回未压缩明文，避免任何 gzip 边界（双层压缩/边缘重压）
@@ -55,7 +54,7 @@ export default function ProductsDisplay() {
       const data = await res.json()
       return Array.isArray(data) ? (data as Product[]) : []
     }
-  }
+  }, [])
 
   const fetchProductDetail = async (id: number): Promise<Product> => {
     try {
@@ -72,7 +71,7 @@ export default function ProductsDisplay() {
     }
   }
 
-  const loadProducts = async (retryCount = 0) => {
+  const loadProducts = useCallback(async function load(retryCount = 0) {
     setLoading(true)
     setError(null)
     try {
@@ -83,13 +82,13 @@ export default function ProductsDisplay() {
       console.error('加载商品错误:', err)
       if (retryCount < 3) {
         // 重试最多3次，间隔1秒
-        setTimeout(() => loadProducts(retryCount + 1), 1000)
+        setTimeout(() => load(retryCount + 1), 1000)
       } else {
         setError(err instanceof Error ? err.message : '网络错误，无法加载商品')
         setLoading(false)
       }
     }
-  }
+  }, [fetchProducts])
 
   const addToCart = (product: Product) => {
     const existingItem = cart.find((item) => item.id === product.id)
@@ -167,7 +166,7 @@ export default function ProductsDisplay() {
     try {
       const data = await fetchProductDetail(product.id)
       setSelectedProduct(data)
-    } catch (err) {
+    } catch {
       alert('网络错误，无法加载商品详情')
     }
     setLoadingProductId(null)
@@ -180,7 +179,7 @@ export default function ProductsDisplay() {
     }, 500)
 
     return () => clearTimeout(timer)
-  }, [])
+  }, [loadProducts])
 
   return (
     <Card className="p-6">
@@ -347,14 +346,15 @@ export default function ProductsDisplay() {
 
       {/* 商品详情模态框 */}
       {selectedProduct && (
-        <div
-          className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
-          onClick={() => setSelectedProduct(null)}
-        >
-          <div
-            className="bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
-            onClick={(e) => e.stopPropagation()}
-          >
+        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+          {/* 点击遮罩关闭：用真正的 button 承载，避免 div + onClick 的无障碍告警 */}
+          <button
+            type="button"
+            aria-label="关闭商品详情"
+            className="absolute inset-0"
+            onClick={() => setSelectedProduct(null)}
+          />
+          <div className="relative bg-white rounded-lg shadow-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
             <div className="p-6">
               <div className="flex justify-between items-start mb-6">
                 <h2 className="text-3xl font-bold text-gray-900">

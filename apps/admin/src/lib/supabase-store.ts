@@ -1,5 +1,3 @@
-import { getDocsDir } from './docs-path'
-
 // Supabase 客户端（懒加载）
 let supabase: any = null
 

@@ -126,10 +126,11 @@ export default function CSRFTestPage() {
           <h2 className="text-xl font-semibold mb-4">测试数据</h2>
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-gray-700 mb-2" htmlFor="csrf-test-message">
                 测试消息
               </label>
               <input
+                id="csrf-test-message"
                 type="text"
                 value={testData}
                 onChange={(e) => setTestData(e.target.value)}

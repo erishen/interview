@@ -9,7 +9,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
   // This function can be marked `async` if using `await requestLocale`
 
   // Provide a static locale, request a given one, or use one based on the user request
-  let locale = await requestLocale;
+  const locale = await requestLocale;
 
   // Validate that the incoming `locale` parameter is valid
   if (!locale || !locales.includes(locale as Locale)) notFound();

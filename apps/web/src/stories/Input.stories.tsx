@@ -86,24 +86,26 @@ export const WithValue: Story = {
   },
 };
 
-// Interactive example with state
+// Interactive example with state（组件外提，避免在 render 回调里调用 hooks）
+function ControlledInputDemo() {
+  const [value, setValue] = useState('');
+
+  return (
+    <div className="space-y-4">
+      <Input
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+        placeholder="Type something..."
+      />
+      <p className="text-sm text-gray-600">
+        Current value: <code>{value || '(empty)'}</code>
+      </p>
+    </div>
+  );
+}
+
 export const Controlled: Story = {
-  render: () => {
-    const [value, setValue] = useState('');
-    
-    return (
-      <div className="space-y-4">
-        <Input
-          value={value}
-          onChange={(e) => setValue(e.target.value)}
-          placeholder="Type something..."
-        />
-        <p className="text-sm text-gray-600">
-          Current value: <code>{value || '(empty)'}</code>
-        </p>
-      </div>
-    );
-  },
+  render: () => <ControlledInputDemo />,
 };
 
 // Form example
@@ -111,20 +113,20 @@ export const FormExample: Story = {
   render: () => (
     <form className="space-y-4 w-80">
       <div>
-        <label className="block text-sm font-medium mb-1">Name</label>
-        <Input placeholder="Enter your name" />
+        <label className="block text-sm font-medium mb-1" htmlFor="input-name">Name</label>
+        <Input id="input-name" placeholder="Enter your name" />
       </div>
       <div>
-        <label className="block text-sm font-medium mb-1">Email</label>
-        <Input type="email" placeholder="Enter your email" />
+        <label className="block text-sm font-medium mb-1" htmlFor="input-email">Email</label>
+        <Input id="input-email" type="email" placeholder="Enter your email" />
       </div>
       <div>
-        <label className="block text-sm font-medium mb-1">Phone</label>
-        <Input type="tel" placeholder="Enter your phone number" />
+        <label className="block text-sm font-medium mb-1" htmlFor="input-phone">Phone</label>
+        <Input id="input-phone" type="tel" placeholder="Enter your phone number" />
       </div>
       <div>
-        <label className="block text-sm font-medium mb-1">Website</label>
-        <Input type="url" placeholder="https://example.com" />
+        <label className="block text-sm font-medium mb-1" htmlFor="input-website">Website</label>
+        <Input id="input-website" type="url" placeholder="https://example.com" />
       </div>
       <button
         type="submit"

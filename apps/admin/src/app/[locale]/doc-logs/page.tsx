@@ -277,10 +277,10 @@ export default function DocLogsPage() {
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="fld-280">
                   操作类型
                 </label>
-                <select
+                <select id="fld-280"
                   value={filterAction}
                   onChange={(e) => {
                     setFilterAction(e.target.value)
@@ -295,10 +295,10 @@ export default function DocLogsPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="fld-298">
                   文档标识
                 </label>
-                <Input
+                <Input id="fld-298"
                   value={filterDoc}
                   onChange={(e) => {
                     setFilterDoc(e.target.value)
@@ -309,10 +309,10 @@ export default function DocLogsPage() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-gray-700 mb-1" htmlFor="fld-312">
                   每页显示
                 </label>
-                <select
+                <select id="fld-312"
                   value={pageSize}
                   onChange={(e) => {
                     setPageSize(Number(e.target.value))

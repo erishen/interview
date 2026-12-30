@@ -3,15 +3,9 @@
 import Script from 'next/script'
 import { Fragment, useEffect, useState } from 'react'
 
-const GoogleAnalytics = () => {
+const GoogleAnalyticsInner = () => {
   const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
-  const ENABLE_ANALYTICS = process.env.NEXT_PUBLIC_ENABLE_ANALYTICS === 'true'
   const [hasConsent, setHasConsent] = useState<boolean | null>(null)
-
-  // 检查是否启用分析功能
-  if (!ENABLE_ANALYTICS) {
-    return null
-  }
 
   // 检查用户是否同意分析 cookie
   useEffect(() => {
@@ -67,6 +61,16 @@ const GoogleAnalytics = () => {
       </Script>
     </Fragment>
   )
+}
+
+/**
+ * 外层的开关判断放在这里，而不是组件体内提前 return —— 在 return 之后
+ * 才调用 useEffect 会破坏 hooks 调用顺序（react-hooks/rules-of-hooks）。
+ */
+const GoogleAnalytics = () => {
+  const ENABLE_ANALYTICS = process.env.NEXT_PUBLIC_ENABLE_ANALYTICS === 'true'
+  if (!ENABLE_ANALYTICS) return null
+  return <GoogleAnalyticsInner />
 }
 
 export default GoogleAnalytics

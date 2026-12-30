@@ -57,7 +57,7 @@ function getUserId(): string | undefined {
       const user = JSON.parse(userStr)
       return user.id || user.email
     }
-  } catch (e) {
+  } catch {
     // 忽略解析错误
   }
   return undefined
@@ -70,7 +70,7 @@ function getLocale(): string {
   try {
     const locale = localStorage.getItem('locale') || 'zh'
     return locale
-  } catch (e) {
+  } catch {
     return 'zh'
   }
 }
