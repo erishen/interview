@@ -5,7 +5,7 @@
   "scripts": {
     "build": "next build",
     "dev": "node scripts/dev.js dev",
-    "lint": "next lint",
+    "lint": "eslint src",
     "start": "node scripts/dev.js start",
     "type-check": "tsc --noEmit",
     "clean": "rm -rf .next",
@@ -48,6 +48,7 @@
     "node": "24.x"
   },
   "devDependencies": {
+    "@interview/eslint-config": "workspace:*",
     "@storybook/addon-docs": "^8.4.7",
     "@storybook/addon-essentials": "^8.4.7",
     "@storybook/addon-interactions": "^8.4.7",

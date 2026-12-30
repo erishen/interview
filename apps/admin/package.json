@@ -6,7 +6,7 @@
     "build": "node scripts/dev.js build",
     "build:with-docs": "node scripts/dev.js build && node scripts/copy-docs.js",
     "dev": "node scripts/dev.js dev",
-    "lint": "next lint",
+    "lint": "eslint src",
     "start": "node scripts/dev.js start",
     "type-check": "tsc --noEmit",
     "clean": "rm -rf .next"
@@ -41,6 +41,7 @@
     "node": "20.x"
   },
   "devDependencies": {
+    "@interview/eslint-config": "workspace:*",
     "@types/bcryptjs": "catalog:",
     "@types/ioredis": "catalog:",
     "@types/jsonwebtoken": "catalog:",
