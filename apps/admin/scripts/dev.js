@@ -46,8 +46,9 @@ if (fs.existsSync(envPath)) {
   Object.assign(process.env, envVars)
 }
 
+// 只打印是否已配置，绝不打印密钥内容
 console.log('[dev.js] Environment loaded, NEXTAUTH_ADMIN_PASSWORD_HASH:',
-  process.env.NEXTAUTH_ADMIN_PASSWORD_HASH ? process.env.NEXTAUTH_ADMIN_PASSWORD_HASH.substring(0, 20) + '...' : 'not set')
+  process.env.NEXTAUTH_ADMIN_PASSWORD_HASH ? 'set' : 'not set')
 
 const { spawn, execSync } = require('child_process')
 

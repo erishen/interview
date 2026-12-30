@@ -18,6 +18,7 @@
     "@types/styled-components": "catalog:",
     "eslint": "catalog:",
     "typescript": "catalog:",
-    "@interview/eslint-config": "workspace:*"
+    "@interview/eslint-config": "workspace:*",
+    "@types/node": "catalog:"
   }
 }

@@ -464,6 +464,9 @@ importers:
       '@interview/eslint-config':
         specifier: workspace:*
         version: link:../eslint-config
+      '@types/node':
+        specifier: 'catalog:'
+        version: 25.0.3
       '@types/styled-components':
         specifier: 'catalog:'
         version: 5.1.36
