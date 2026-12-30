@@ -65,7 +65,6 @@
     "@types/styled-components": "catalog:",
     "@vitejs/plugin-react": "^5.1.2",
     "eslint": "catalog:",
-    "eslint-config-next": "catalog:",
     "storybook": "8.6.19",
     "typescript": "catalog:",
     "vite": "^6.4.6"
