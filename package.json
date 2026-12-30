@@ -41,5 +41,12 @@
   "workspaces": [
     "apps/*",
     "packages/*"
-  ]
+  ],
+  "pnpm": {
+    "overrides": {
+      "cross-spawn": "7.1.2",
+      "handlebars": "4.7.10",
+      "basic-ftp": "5.3.1"
+    }
+  }
 }
