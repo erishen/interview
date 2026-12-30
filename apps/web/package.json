@@ -29,7 +29,7 @@
     "lucide-react": "^0.562.0",
     "lusca": "catalog:",
     "next": "catalog:",
-    "next-intl": "^3.26.5",
+    "next-intl": "^4.9.2",
     "next-mdx-remote": "^6.0.0",
     "postcss": "catalog:",
     "react": "catalog:",
