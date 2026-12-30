@@ -63,7 +63,6 @@
       "picomatch@4": "4.0.4",
       "flatted": "3.4.2",
       "minimatch@3": "3.1.5",
-      "minimatch@9": "9.0.9",
       "rollup": "4.59.0",
       "preact": "10.28.2",
       "postcss-selector-parser": "6.1.6",
@@ -71,7 +70,10 @@
       "yaml": "2.8.3",
       "picomatch@2": "2.3.2",
       "@humanfs/node": "0.16.8",
-      "@babel/core": "7.29.6"
+      "@babel/core": "7.29.6",
+      "@joshwooding/vite-plugin-react-docgen-typescript": "0.6.4",
+      "glob": "13.0.7",
+      "minimatch@10": "11.0.31"
     }
   }
 }
