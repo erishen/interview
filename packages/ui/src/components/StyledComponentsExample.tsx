@@ -2,7 +2,6 @@
 
 import React from 'react';
 import styled from 'styled-components';
-import { defaultTheme } from '@interview/config';
 
 // Styled Components 示例组件
 export const StyledExample = styled.div`

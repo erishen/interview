@@ -4,14 +4,14 @@
  */
 
 import { fastApiConfig } from '@interview/config'
-import type { FastApiOptions, FastApiUrlOptions, RequestOptions, ApiResponse, ApiError } from './types'
+import type { FastApiOptions, FastApiUrlOptions, RequestOptions, ApiResponse } from './types'
 
 /**
  * 构造 FastAPI 请求 URL
  */
 export function buildFastApiUrl(pathSegments: string[], options: FastApiUrlOptions = {}): string {
   const { includeQueryParams = false, request } = options
-  let filteredPath = pathSegments.filter(segment => segment.length > 0)
+  const filteredPath = pathSegments.filter(segment => segment.length > 0)
 
   // FastAPI 资源路由（如 /items/, /redis/）需要尾部斜杠
   // 当 pathSegments 只有一个元素时（资源列表请求），添加尾部斜杠以避免 307 重定向
@@ -112,7 +112,7 @@ export function buildHeaders(
 export async function handleRedirect(
   response: Response,
   originalHeaders: Record<string, string>,
-  url: string
+  _url: string
 ): Promise<Response> {
   if (response.status === 307 || response.status === 302) {
     const location = response.headers.get('location')
@@ -274,7 +274,7 @@ export class FastApiClient {
    * 构建完整的 API URL
    */
   private buildUrl(pathSegments: string[], queryParams?: Record<string, string>): string {
-    let filteredPath = pathSegments.filter(segment => segment.length > 0)
+    const filteredPath = pathSegments.filter(segment => segment.length > 0)
 
     // FastAPI 资源路由（如 /items/, /redis/）需要尾部斜杠
     // 当 pathSegments 只有一个元素时（资源列表请求），添加尾部斜杠以避免 307 重定向
@@ -397,6 +397,8 @@ export function createProxyResponse(response: any, corsEnabled: boolean = true) 
   }
 
   // 动态导入 NextResponse 以避免在非 Next.js 环境中出错
+  // 动态导入 NextResponse，避免在非 Next.js 环境中要求 next 依赖
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { NextResponse } = require('next/server')
 
   // 使用 Headers API 来正确处理多个同名的 headers（如 Set-Cookie）

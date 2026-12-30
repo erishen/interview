@@ -6,11 +6,12 @@
   "types": "./src/index.ts",
   "scripts": {
     "dev": "tsc --watch",
-    "lint": "eslint src/**/*.ts*",
+    "lint": "eslint src",
     "type-check": "tsc --noEmit"
   },
   "devDependencies": {
     "eslint": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "@interview/eslint-config": "workspace:*"
   }
 }

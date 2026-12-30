@@ -27,7 +27,7 @@
     "lusca": "catalog:",
     "next": "catalog:",
     "next-auth": "catalog:",
-    "next-intl": "^4.6.1",
+    "next-intl": "^4.9.2",
     "passport": "catalog:",
     "passport-github2": "catalog:",
     "passport-google-oauth20": "catalog:",

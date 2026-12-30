@@ -7,12 +7,13 @@
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
-    "lint": "eslint src/**/*.ts*",
+    "lint": "eslint src",
     "type-check": "tsc --noEmit",
     "clean": "rm -rf dist"
   },
   "devDependencies": {
-    "eslint": "^8.55.0",
-    "typescript": "^5.3.3"
+    "eslint": "catalog:",
+    "typescript": "^5.3.3",
+    "@interview/eslint-config": "workspace:*"
   }
 }

@@ -1,5 +1,4 @@
 import styled from 'styled-components';
-import { defaultTheme } from '@interview/config';
 
 // 基础按钮样式
 export const StyledButton = styled.button<{

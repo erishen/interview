@@ -64,7 +64,8 @@ export function isValidUsername(username: string): boolean {
 }
 
 export function isValidFilename(filename: string): boolean {
-  // No special chars, reasonable length
+  // No special chars, reasonable length；控制字符 0x00-0x1f 是这里刻意要拦的
+  // eslint-disable-next-line no-control-regex
   const invalidChars = /[<>:"/\\|?*\x00-\x1f]/;
   return !invalidChars.test(filename) && filename.length > 0 && filename.length <= 255;
 }

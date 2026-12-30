@@ -1,4 +1,3 @@
-import { DefaultTheme } from 'styled-components';
 
 // 定义主题接口
 export interface Theme {
@@ -230,6 +229,8 @@ export const defaultTheme: Theme = {
 
 // 扩展 styled-components 的 DefaultTheme
 declare module 'styled-components' {
+  // 模块扩展必须用 interface 合并，空的 extends 是这里的预期写法
+  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
   export interface DefaultTheme extends Theme {}
 }
 
