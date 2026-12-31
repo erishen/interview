@@ -29,7 +29,7 @@
     "@turbo/gen": "^2.9.14",
     "bcryptjs": "^2.4.3",
     "eslint": "^9.17.0",
-    "prettier": "^3.4.2",
+    "prettier": "^3.10.3",
     "turbo": "^2.9.14",
     "typescript": "^5.7.2"
   },
