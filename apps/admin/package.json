@@ -19,7 +19,7 @@
     "@interview/ui": "workspace:*",
     "@interview/utils": "workspace:*",
     "@supabase/supabase-js": "catalog:",
-    "@vercel/kv": "^1.0.1",
+    "@vercel/kv": "^3.0.0",
     "bcryptjs": "catalog:",
     "dotenv": "catalog:",
     "ioredis": "catalog:",
