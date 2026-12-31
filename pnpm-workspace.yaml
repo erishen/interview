@@ -31,7 +31,7 @@ catalog:
   "@storybook/blocks": "8.6.19"
   "@storybook/test": "8.6.19"
   "storybook": "8.6.19"
-  "vite": "^6.0.3"
+  "vite": "^8.4.6"
   "@storybook/addon-docs": "8.6.19"
   # Authentication dependencies
   "next-auth": "^4.24.15"
