@@ -17,26 +17,10 @@ updates:
         applies-to: version-updates
         patterns: ["*"]
         update-types: ["minor", "patch"]
+    # 这里的大版本（next / react / storybook / vite / tailwind）都需要人工迁移，
+    # 自动 PR 只会长期红着；统一只按 minor/patch 开 PR，major 由迁移任务处理。
     ignore:
-      # Next / React / Storybook 的大版本升级要单独评估，不做自动 PR
-      - dependency-name: next
-        update-types: ["version-update:semver-major"]
-      - dependency-name: react
-        update-types: ["version-update:semver-major"]
-      - dependency-name: react-dom
-        update-types: ["version-update:semver-major"]
-      - dependency-name: storybook
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "@storybook/*"
-        update-types: ["version-update:semver-major"]
-      # 以下大版本都伴随行为/API 变化，需人工迁移后再升，避免自动 PR 反复变红
-      - dependency-name: vite
-        update-types: ["version-update:semver-major"]
-      - dependency-name: tailwindcss
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "@vercel/kv"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: eslint-config-next
+      - dependency-name: "*"
         update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
